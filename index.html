@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>flappy bird</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="game-container">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- UI Overlays -->
+        <div id="ui-layer">
+            <!-- Start Screen -->
+            <div id="startScreen" class="screen active">
+                <div class="screen-content">
+                    <h1 class="game-title">FLAPPY BIRD</h1>
+                    <div class="bird-spacer"></div>
+                    <button id="playBtn" class="btn btn-primary">PLAY</button>
+                    <div class="menu-buttons">
+                        <button id="shopBtn" class="btn btn-secondary">SHOP</button>
+                        <button id="leaderboardBtn" class="btn btn-secondary">RANK</button>
+                        <button id="muteBtn" class="btn btn-icon">🔊</button>
+                    </div>
+                    <p class="instruction">Press Space or Click to Play</p>
+                </div>
+            </div>
+
+            <!-- Gameplay UI -->
+            <div id="gameplayScreen" class="screen">
+                <div class="game-ui">
+                    <div class="score-display" id="currentScore">0</div>
+                    <button id="pauseBtn" class="btn btn-icon">⏸</button>
+                </div>
+            </div>
+
+            <!-- Pause Screen -->
+            <div id="pauseScreen" class="screen">
+                <div class="screen-content">
+                    <h2 class="screen-title">PAUSED</h2>
+                    <div class="pause-buttons">
+                        <button id="resumeBtn" class="btn btn-primary">RESUME</button>
+                        <button id="restartBtn" class="btn btn-secondary">RESTART</button>
+                        <button id="homeBtn" class="btn btn-secondary">MENU</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div id="gameOverScreen" class="screen">
+                <div class="screen-content">
+                    <h2 class="screen-title game-over">GAME OVER</h2>
+                    <div class="score-panel">
+                        <div class="score-row">
+                            <span>SCORE:</span>
+                            <span id="finalScore">0</span>
+                        </div>
+                        <div class="score-row">
+                            <span>BEST:</span>
+                            <span id="bestScore">0</span>
+                        </div>
+                        <div class="medal-display" id="medalDisplay"></div>
+                    </div>
+                    <div class="menu-buttons">
+                        <button id="playAgainBtn" class="btn btn-primary">PLAY AGAIN</button>
+                        <button id="homeBtnGameOver" class="btn btn-secondary">HOME</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Name Entry Screen -->
+            <div id="nameEntryScreen" class="screen">
+                <div class="screen-content">
+                    <h2 class="screen-title">NEW HIGH SCORE!</h2>
+                    <div class="name-entry-panel">
+                        <p class="score-text">YOUR SCORE: <span id="entryScore">0</span></p>
+                        <input type="text" id="playerNameInput" maxlength="10" placeholder="ENTER NAME"
+                            autocomplete="off">
+                        <button id="saveScoreBtn" class="btn btn-primary">SAVE</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Leaderboard Screen -->
+            <div id="leaderboardScreen" class="screen">
+                <div class="screen-content">
+                    <h2 class="screen-title">RANKING</h2>
+                    <div class="leaderboard-list" id="leaderboardList">
+                        <!-- Entries will be added here -->
+                    </div>
+                    <button id="backFromLeaderboardBtn" class="btn btn-secondary">BACK</button>
+                </div>
+            </div>
+
+            <!-- Shop Screen -->
+            <div id="shopScreen" class="screen">
+                <div class="screen-content">
+                    <h2 class="screen-title">SHOP</h2>
+                    <div class="coins-display">
+                        <span id="coinCount">0</span><span class="coin-label"> xu</span>
+                    </div>
+
+                    <div class="shop-tabs">
+                        <button class="tab-btn active" data-tab="birds">BIRDS</button>
+                        <button class="tab-btn" data-tab="backgrounds">SCENES</button>
+                    </div>
+
+                    <div id="shopFeatured" class="shop-featured"></div>
+
+                    <div id="birdsTab" class="tab-content active">
+                        <div class="items-grid" id="birdsGrid"></div>
+                    </div>
+
+                    <div id="backgroundsTab" class="tab-content">
+                        <div class="items-grid" id="backgroundsGrid"></div>
+                    </div>
+
+                    <button id="backFromShopBtn" class="btn btn-secondary">BACK</button>
+                </div>
+            </div>
+
+            <!-- Hatch Result Screen -->
+            <div id="hatchResult" class="screen">
+                <div class="screen-content">
+                    <h2 class="screen-title">IT'S HATCHED!</h2>
+                    <div id="hatchDisplay" class="hatch-panel">
+                        <div id="hatchBirdPreview" class="item-preview"
+                            style="width: 100px; height: 100px; margin-bottom: 25px;"></div>
+                        <h3 id="hatchBirdName">NAME</h3>
+                        <div id="hatchBirdRarity" class="rarity-tag">RARITY</div>
+                        <button id="closeHatchBtn" class="btn btn-primary" style="margin-top: 20px;">AWESOME!</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>

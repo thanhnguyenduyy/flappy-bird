@@ -1,0 +1,774 @@
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Press Start 2P', 'Courier New', monospace;
+    background: #222;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    touch-action: manipulation;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100dvh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* Game Container */
+.game-container {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    /* Base height, JS will override if needed */
+    max-height: 100%;
+    max-width: 100%;
+    margin: 0 auto;
+    overflow: hidden;
+    border: 4px solid #000;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+    background: #87CEEB;
+}
+
+@media (max-aspect-ratio: 1/1) {
+    .game-container {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+}
+
+/* Canvas */
+#gameCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+}
+
+/* Screen Management */
+.screen {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.2);
+    z-index: 20;
+}
+
+.screen.active {
+    display: flex;
+}
+
+.screen-content {
+    text-align: center;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    padding-top: calc(20px + env(safe-area-inset-top));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom));
+}
+
+#shopScreen .screen-content {
+    justify-content: flex-start;
+    padding-top: 40px;
+    /* Increased space for the title */
+    position: relative;
+    height: 100%;
+}
+
+#backFromShopBtn {
+    position: absolute;
+    bottom: 25px;
+    /* Pin to bottom with a safe gap */
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 0;
+}
+
+/* Typography */
+.game-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFD700;
+    text-shadow: 3px 3px 0px #000;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+    line-height: 1.2;
+}
+
+.screen-title {
+    font-size: 24px;
+    font-weight: bold;
+    color: #FFD700;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 0 #000;
+    letter-spacing: 2px;
+}
+
+.screen-title.game-over {
+    color: #FF6B35;
+}
+
+.instruction {
+    font-size: 10px;
+    color: #fff;
+    margin: 15px 0;
+    font-weight: bold;
+    text-shadow: 2px 2px 0 #000;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+}
+
+/* Buttons */
+.btn {
+    padding: 10px 20px;
+    font-size: 12px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: all 0.1s;
+    box-shadow: 0 4px 0 #000;
+    margin: 8px;
+    font-family: 'Press Start 2P', monospace;
+    position: relative;
+    border: 3px solid #000;
+}
+
+.btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #000;
+}
+
+.btn-primary {
+    background: #FFD700;
+    color: #000;
+    font-size: 14px;
+    padding: 12px 24px;
+    box-shadow: 0 6px 0 #000;
+}
+
+.btn-secondary {
+    background: #6BCF7F;
+    color: #000;
+    font-size: 10px;
+    padding: 8px 16px;
+}
+
+.btn-icon {
+    background: #FFF;
+    color: #000;
+    padding: 8px;
+    font-size: 14px;
+    min-width: 40px;
+}
+
+/* Bird Spacer to maintain layout */
+.bird-spacer {
+    height: 120px;
+    margin: 10px 0;
+}
+
+/* Menu Buttons */
+.menu-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* Game UI */
+.game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: calc(20px + env(safe-area-inset-top)) 20px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.game-ui .btn {
+    pointer-events: auto;
+}
+
+.score-display {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: white;
+    text-shadow: 4px 4px 0px #000;
+}
+
+/* Score Panel for Game Over */
+.score-panel {
+    background: #ab5236;
+    /* Wood color */
+    border: 4px solid #000;
+    padding: 20px;
+    margin: 20px 0;
+    color: white;
+    width: 80%;
+    box-shadow: 0 6px 0 #654321;
+}
+
+.score-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 10px 0;
+    text-shadow: 2px 2px 0 #000;
+}
+
+.medal-display {
+    width: 44px;
+    height: 44px;
+    margin: 10px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+}
+
+.coins-display.shake {
+    animation: coin-shake 0.4s ease-in-out;
+    color: #ff4444 !important;
+}
+
+@keyframes coin-shake {
+
+    0%,
+    100% {
+        transform: translateX(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-5px);
+    }
+
+    40%,
+    80% {
+        transform: translateX(5px);
+    }
+}
+
+.shop-message {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 0, 0, 0.8);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 8px;
+    z-index: 100;
+    pointer-events: none;
+    animation: fade-up 1.5s forwards;
+    border: 1px solid #fff;
+    white-space: nowrap;
+}
+
+@keyframes fade-up {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, 0);
+    }
+
+    20% {
+        opacity: 1;
+        transform: translate(-50%, -10px);
+    }
+
+    80% {
+        opacity: 1;
+        transform: translate(-50%, -10px);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -20px);
+    }
+}
+
+.coins-display {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    color: #FFD700;
+    margin-bottom: 10px;
+    /* Reduced from 20px */
+    text-shadow: 2px 2px 0 #000;
+}
+
+.coin-icon {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    background: radial-gradient(circle at 35% 35%, #fff27a, #FFD700 40%, #c5a000 100%);
+    border: 3px solid #8B6914;
+    border-radius: 50%;
+    box-shadow: 0 2px 0 #000, inset 0 -2px 0 rgba(0, 0, 0, 0.2), inset 0 2px 0 rgba(255, 255, 255, 0.3);
+    flex-shrink: 0;
+}
+
+.shop-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 12px;
+    /* Reduced from 15px */
+    justify-content: center;
+}
+
+.tab-btn {
+    padding: 8px 16px;
+    background: #fff;
+    border: 3px solid #000;
+    cursor: pointer;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    color: #000;
+    box-shadow: 0 4px 0 #000;
+    transition: all 0.1s;
+}
+
+.tab-btn.active {
+    background: #6BCF7F;
+    /* Harmonious green active tab */
+    color: #000;
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #000;
+}
+
+.tab-content {
+    display: none;
+    width: 100%;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.items-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 5px;
+    background: transparent;
+    padding: 4px;
+    max-height: 300px;
+    /* Increased to fit 2 full rows comfortably */
+    overflow-y: hidden;
+    overflow-x: hidden;
+}
+
+#backgroundsGrid {
+    grid-template-columns: repeat(2, 1fr);
+    overflow-y: auto;
+}
+
+.shop-item {
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 4px;
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    border-radius: 6px;
+    height: 60px;
+    /* Compact height */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.shop-item.selected {
+    border-color: #FFD700;
+    background: rgba(255, 215, 0, 0.15);
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.shop-item.locked {
+    opacity: 0.4;
+}
+
+.item-preview {
+    margin: 0 auto 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 35px;
+    width: 100%;
+}
+
+.scene-preview {
+    width: 100%;
+    height: 40px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.scene-emoji {
+    font-size: 16px;
+    z-index: 1;
+}
+
+.item-name {
+    display: none;
+    /* Removed bird names as requested */
+}
+
+.item-price {
+    color: #fff;
+    font-size: 8px;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
+}
+
+/* Mystery Egg & Gacha */
+.mystery-egg {
+    width: 60px;
+    height: 75px;
+    background: radial-gradient(circle at 30% 30%, #fff, #fde68a 60%, #fbbf24);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(251, 191, 36, 0.4);
+    transition: transform 0.2s;
+    border: 3px solid #f59e0b;
+}
+
+.mystery-egg:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.shop-item.locked .item-preview {
+    opacity: 0.3;
+    /* Use opacity instead of grayscale/dark colors */
+}
+
+.rarity-tag {
+    font-size: 7px;
+    font-weight: bold;
+    padding: 2px 4px;
+    border-radius: 3px;
+    margin: 2px 0;
+    text-transform: uppercase;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.rarity-common {
+    background: rgba(100, 116, 139, 0.6);
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.rarity-rare {
+    background: #e3f2fd;
+    color: #1976d2;
+}
+
+.rarity-epic {
+    background: #f3e5f5;
+    color: #7b1fa2;
+    box-shadow: 0 0 5px rgba(123, 31, 162, 0.4);
+}
+
+.rarity-legendary {
+    background: #fffde7;
+    color: #cc8800;
+    border-color: #fbc02d;
+    animation: egg-glow 1.5s infinite alternate;
+}
+
+@keyframes shake {
+
+    0%,
+    100% {
+        transform: rotate(0);
+    }
+
+    20%,
+    60% {
+        transform: rotate(-15deg);
+    }
+
+    40%,
+    80% {
+        transform: rotate(15deg);
+    }
+}
+
+@keyframes egg-glow {
+    from {
+        box-shadow: 0 0 5px rgba(251, 192, 45, 0.3);
+    }
+
+    to {
+        box-shadow: 0 0 15px rgba(251, 192, 45, 0.8);
+    }
+}
+
+/* Leaderboard */
+.leaderboard-list {
+    background: rgba(0, 0, 0, 0.3);
+    border: 3px solid #000;
+    padding: 10px;
+    margin-bottom: 20px;
+    width: 100%;
+    max-height: 250px;
+    overflow-y: auto;
+}
+
+.leaderboard-entry {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px;
+    border-bottom: 2px solid #000;
+    font-size: 10px;
+    color: #fff;
+    align-items: center;
+}
+
+.leaderboard-entry.rank-1 {
+    color: #FFD700;
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(255, 215, 0, 0.1);
+}
+
+.leaderboard-entry.rank-2 {
+    color: #C0C0C0;
+    font-size: 11px;
+}
+
+.leaderboard-entry.rank-3 {
+    color: #CD7F32;
+}
+
+.leaderboard-entry span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Hatching & Popups */
+.hatch-panel {
+    background: #fdf6e3;
+    /* Premium light beige background */
+    border: 4px solid #000;
+    padding: 25px;
+    width: 85%;
+    border-radius: 20px;
+    /* Modern softened edges */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 8px 0 rgba(0, 0, 0, 0.2);
+    animation: hatch-popup 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes hatch-popup {
+    from {
+        transform: scale(0.5);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.egg-crack {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 40px;
+    pointer-events: none;
+    opacity: 0;
+}
+
+.cracking .egg-crack {
+    animation: crack-reveal 0.3s forwards;
+}
+
+@keyframes crack-reveal {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.2);
+    }
+}
+
+@keyframes shake-extreme {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0);
+    }
+
+    10%,
+    30%,
+    50%,
+    70%,
+    90% {
+        transform: translate(-3px, 2px) rotate(-2deg);
+    }
+
+    20%,
+    40%,
+    60%,
+    80% {
+        transform: translate(3px, -2px) rotate(2deg);
+    }
+}
+
+.hatch-glow {
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.9) 0%, rgba(255, 255, 255, 0) 70%);
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+}
+
+#hatchResult .screen-title {
+    color: #333;
+    /* Darker title for light background */
+    text-shadow: none;
+    margin-bottom: 30px;
+}
+
+#hatchBirdName {
+    color: #222 !important;
+    font-size: 20px;
+    margin: 15px 0 5px;
+    text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.1);
+}
+
+.mystery-egg.cracking {
+    animation: shake-extreme 0.5s infinite;
+}
+
+.score-text {
+    color: #FFD700;
+    font-size: 12px;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 0 #000;
+}
+
+#playerNameInput {
+    width: 100%;
+    padding: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 10px;
+    border: 3px solid #000;
+    margin-bottom: 20px;
+    text-align: center;
+    background: #fff;
+    outline: none;
+}
+
+#playerNameInput::placeholder {
+    color: #ccc;
+    font-size: 8px;
+}
+
+/* Animations */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .game-container {
+        width: 100vw;
+        height: 100vh;
+        border: none;
+    }
+
+    #gameCanvas {
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* Guide Hand */
+.pointing-hand {
+    position: absolute;
+    right: -45px;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: handPointer 0.8s infinite;
+    font-size: 24px;
+    pointer-events: none;
+    filter: drop-shadow(2px 2px 0 #000);
+}
+
+@keyframes handPointer {
+
+    0%,
+    100% {
+        transform: translate(0, -50%);
+    }
+
+    50% {
+        transform: translate(10px, -50%);
+    }
+}
